@@ -15,8 +15,6 @@ images:
 - name: stevetosak/skiwatch
   newTag: alpha-28d0e96073e5ce977a5a9d892e04aa2f573fe153
 
-# 0 until the first image is on Docker Hub. A tag bump changes only newTag, so
-# the go-live pull request raises this, with the route and its Probe target.
 replicas:
-- count: 0
+- count: 1
   name: skiwatch

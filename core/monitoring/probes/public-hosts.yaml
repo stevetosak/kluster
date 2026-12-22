@@ -14,6 +14,7 @@
 #   authos-api  /  and /health/live are 404 (Spring, no health path on the
 #               route); /.well-known/openid-configuration is 200.
 #   doma        /api/health/live is the Deployment's liveness path.
+# skiwatch (2026-12-22): /health/live is its liveness path; / is a 404.
 apiVersion: monitoring.coreos.com/v1
 kind: Probe
 metadata:
@@ -34,6 +35,7 @@ spec:
         - https://authos-demo.tosak.net/
         - https://doma.tosak.net/api/health/live
         - https://mta-sts.tosak.net/.well-known/mta-sts.txt
+        - https://skiwatch.tosak.net/health/live
         - https://tosak.net/
 ---
 # www: the route tosak-net-www answers 302 to the apex

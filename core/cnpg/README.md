@@ -52,7 +52,7 @@ alone, and a connection as `alarmi` with `sslmode=require` to `doma`,
 `authos` and `mail` failed with `permission denied for database`; the
 exporters of both instances reported `cnpg_collector_last_collection_error
 0` with `pg_extensions` rows for all five databases, and the applications'
-connections as `tosak` stayed.
+connections as `tosak` stayed. Done on `skiwatch` on 2026-12-22.
 
 ## Why a download and not a chart
 
