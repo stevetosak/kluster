@@ -1,0 +1,74 @@
+# Unit tests of rules/skiwatch.yaml. Run by core/monitoring/check-rules.sh,
+# which writes the rule files next to this one as <metadata.name>.rules.yaml.
+# time() in a test is the evaluation time in seconds from 0.
+rule_files: [skiwatch.rules.yaml, kps-general.rules.rules.yaml]
+evaluation_interval: 5m
+
+tests:
+  # Reports at 0 h and 12 h, then none until 30 h: the alert fires 14 h after
+  # the last one, at 26 h, plus 5 minutes, and the next report ends it. The
+  # other watch has its report every 12 h and stays quiet.
+  - interval: 5m
+    input_series:
+      - {series: 'skiwatch_last_report_timestamp_seconds{job="monitoring/skiwatch",namespace="skiwatch",pod="a",watch="late"}', values: '0x143 43200x215 108000x60'}
+      - {series: 'skiwatch_last_report_timestamp_seconds{job="monitoring/skiwatch",namespace="skiwatch",pod="a",watch="good"}', values: '0x143 43200x143 86400x132'}
+    alert_rule_test:
+      - {eval_time: 13h, alertname: SkiwatchReportMissing}
+      - {eval_time: 26h, alertname: SkiwatchReportMissing}
+      - eval_time: 26h15m
+        alertname: SkiwatchReportMissing
+        exp_alerts:
+          - exp_labels: {severity: warning, namespace: skiwatch, watch: late}
+            exp_annotations:
+              summary: "The skiwatch watch late had no good report for 14h 15m 0s."
+              description: >-
+                A report is due every 12 hours, so a run was missed or its report
+                was refused. Look at the last run of the scheduled task first,
+                then at the service: kubectl -n skiwatch logs
+                deploy/skiwatch.
+      - {eval_time: 30h15m, alertname: SkiwatchReportMissing}
+
+  # A firing alert holds through two failed scrapes and a new pod (15 h 15 m is
+  # the first scrape after them; a new `for:` would still be pending). The trip
+  # ends at 16 h 10 m, and the alert with it, 15 minutes later.
+  - interval: 5m
+    input_series:
+      - {series: 'skiwatch_last_report_timestamp_seconds{job="monitoring/skiwatch",namespace="skiwatch",pod="a",watch="trip"}', values: '0x180 stale'}
+      - {series: 'skiwatch_last_report_timestamp_seconds{job="monitoring/skiwatch",namespace="skiwatch",pod="b",watch="trip"}', values: '_x183 0x10 stale'}
+    alert_rule_test:
+      - eval_time: 15h15m
+        alertname: SkiwatchReportMissing
+        exp_alerts:
+          - exp_labels: {severity: warning, namespace: skiwatch, watch: trip}
+            exp_annotations:
+              summary: "The skiwatch watch trip had no good report for 15h 15m 0s."
+              description: >-
+                A report is due every 12 hours, so a run was missed or its report
+                was refused. Look at the last run of the scheduled task first,
+                then at the service: kubectl -n skiwatch logs
+                deploy/skiwatch.
+      - {eval_time: 16h30m, alertname: SkiwatchReportMissing}
+
+  # No open watch: the target is up and has no series. Quiet.
+  - interval: 5m
+    input_series:
+      - {series: 'up{job="monitoring/skiwatch",namespace="skiwatch",pod="a"}', values: '1x480'}
+    alert_rule_test:
+      - {eval_time: 40h, alertname: SkiwatchReportMissing}
+      - {eval_time: 40h, alertname: TargetDown}
+
+  # The scrape fails from 1 h on: the chart's TargetDown covers this job. A
+  # chart bump that changes this fails here.
+  - interval: 5m
+    input_series:
+      - {series: 'up{job="monitoring/skiwatch",namespace="skiwatch",pod="a"}', values: '1x11 0x20'}
+    alert_rule_test:
+      - {eval_time: 1h5m, alertname: TargetDown}
+      - eval_time: 1h15m
+        alertname: TargetDown
+        exp_alerts:
+          - exp_labels: {severity: warning, job: monitoring/skiwatch, namespace: skiwatch}
+            exp_annotations:
+              summary: One or more targets are unreachable.
+              description: '100% of the monitoring/skiwatch/ targets in skiwatch namespace are down.'
+              runbook_url: https://runbooks.prometheus-operator.dev/runbooks/general/targetdown
