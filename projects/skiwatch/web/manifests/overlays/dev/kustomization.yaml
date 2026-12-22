@@ -13,7 +13,7 @@ components:
 
 images:
 - name: stevetosak/skiwatch
-  newTag: alpha-28d0e96073e5ce977a5a9d892e04aa2f573fe153
+  newTag: alpha-7177444ac5d8c260f0cd23178c1438060da76c2c
 
 replicas:
 - count: 1
