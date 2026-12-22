@@ -12,10 +12,6 @@
 #
 #   sourceRepos                 this repository only. An Application in this
 #                               project cannot deploy from anywhere else.
-#                               The second URL is its name before the rename
-#                               to `kluster`; it stays until every Application
-#                               reads the new one, so no sync is refused on
-#                               the way.
 #   destinations                the project's own namespace only, on the local
 #                               cluster. An authos Application cannot write into
 #                               kube-system, or into doma.
@@ -43,7 +39,6 @@ spec:
   description: authos — api, ui, duster and demo, all in the authos namespace
   sourceRepos:
     - https://github.com/stevetosak/kluster.git
-    - https://github.com/stevetosak/hetzner-cloud-infra.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: authos
@@ -61,7 +56,6 @@ spec:
   description: doma — one web component in the doma namespace
   sourceRepos:
     - https://github.com/stevetosak/kluster.git
-    - https://github.com/stevetosak/hetzner-cloud-infra.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: doma
@@ -79,7 +73,6 @@ spec:
   description: tosak-net — its components, all in the tosak-net namespace
   sourceRepos:
     - https://github.com/stevetosak/kluster.git
-    - https://github.com/stevetosak/hetzner-cloud-infra.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: tosak-net
@@ -97,7 +90,6 @@ spec:
   description: mail — its components, all in the mail namespace
   sourceRepos:
     - https://github.com/stevetosak/kluster.git
-    - https://github.com/stevetosak/hetzner-cloud-infra.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: mail
@@ -115,7 +107,6 @@ spec:
   description: skiwatch — its components, all in the skiwatch namespace
   sourceRepos:
     - https://github.com/stevetosak/kluster.git
-    - https://github.com/stevetosak/hetzner-cloud-infra.git
   destinations:
     - server: https://kubernetes.default.svc
       namespace: skiwatch
@@ -188,7 +179,6 @@ spec:
   description: core — the cluster services under core/, one Application per directory
   sourceRepos:
     - https://github.com/stevetosak/kluster.git
-    - https://github.com/stevetosak/hetzner-cloud-infra.git
   destinations:
     - {server: https://kubernetes.default.svc, namespace: argocd}
     - {server: https://kubernetes.default.svc, namespace: cert-manager}
