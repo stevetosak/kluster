@@ -37,7 +37,7 @@ const run = ({ p = pr(), commits = [commit(OPERATOR)], files = [] } = {}) =>
 test('the generator in the repository lists authos, doma, mail and tosak-net', () => {
   const root = fileURLToPath(new URL('../../', import.meta.url))
   const text = readFileSync(root + APPLICATIONSET, 'utf8')
-  assert.deepEqual([...syncedProjects(text)].sort(), ['authos', 'doma', 'mail', 'tosak-net'])
+  assert.deepEqual([...syncedProjects(text)].sort(), ['authos', 'doma', 'mail', 'skiwatch', 'tosak-net'])
 })
 
 test('a generator without a project path fails closed', () => {

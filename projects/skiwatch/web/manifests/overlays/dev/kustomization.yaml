@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: skiwatch
+
+resources:
+- ../../base
+- vpa.yaml
+
+# Prefer the site of the PostgreSQL primary.
+components:
+- ../../../../../../core/placement/data-zone
+
+images:
+- name: stevetosak/skiwatch
+  newTag: latest
+
+# 0 until the first image is on Docker Hub. A tag bump changes only newTag, so
+# the go-live pull request raises this, with the route and its Probe target.
+replicas:
+- count: 0
+  name: skiwatch

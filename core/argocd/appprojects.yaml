@@ -98,6 +98,23 @@ spec:
     - group: '*'
       kind: '*'
 ---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: skiwatch
+  namespace: argocd
+spec:
+  description: skiwatch — its components, all in the skiwatch namespace
+  sourceRepos:
+    - https://github.com/stevetosak/hetzner-cloud-infra.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: skiwatch
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+---
 # A CLIENT'S PROJECT (ADR 0015, Amendment 2026-12-11)
 #
 # The Application of core/argocd/clients-applicationset.yaml with the same
@@ -181,6 +198,7 @@ spec:
     - {server: https://kubernetes.default.svc, namespace: doma}
     - {server: https://kubernetes.default.svc, namespace: tosak-net}
     - {server: https://kubernetes.default.svc, namespace: mail}
+    - {server: https://kubernetes.default.svc, namespace: skiwatch}
     # A Client's namespace: its LimitRange and ResourceQuota
     # (core/limit-ranges) and Reloader's Role (core/reloader).
     - {server: https://kubernetes.default.svc, namespace: alarmi}

@@ -1,5 +1,5 @@
 # The namespaces of the platform's own applications (authos, doma, mail,
-# tosak-net). The Vertical Pod Autoscaler sizes their requests in place
+# skiwatch, tosak-net). The Vertical Pod Autoscaler sizes their requests in place
 # (InPlaceOrRecreate), and their containers carry no memory limit, so the
 # LimitRange sets no default memory limit there: a default limit would be
 # added at admission and refuse a request above it. The default request

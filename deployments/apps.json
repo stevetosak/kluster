@@ -8,5 +8,6 @@
   "wasteio-frontend": { "repo": null, "tagPrefix": "wasteio-frontend-v" },
   "wasteio-bin-agents": { "repo": null, "tagPrefix": "wasteio-bin-agents-v" },
   "tosak-net-site": { "repo": "stevetosak/tosak-net", "tagPrefix": "site-v", "host": "tosak.net" },
-  "mail-stalwart": { "repo": null, "tagPrefix": "v" }
+  "mail-stalwart": { "repo": null, "tagPrefix": "v" },
+  "skiwatch-web": { "repo": "stevetosak/skiwatch", "tagPrefix": "v", "host": "skiwatch.tosak.net" }
 }

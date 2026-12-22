@@ -10,8 +10,8 @@ twice the request), and no CPU limit. A LimitRange acts only at pod admission,
 so a container with its own values keeps them and a running pod is not
 changed.
 
-The platform's own namespaces (`authos`, `doma`, `mail`, `tosak-net`) add the
-component [`own-workloads`](own-workloads/kustomization.yaml), which removes
+The platform's own namespaces (`authos`, `doma`, `mail`, `skiwatch`,
+`tosak-net`) add the component [`own-workloads`](own-workloads/kustomization.yaml), which removes
 the default memory limit. Their containers carry no memory limit, because the
 Vertical Pod Autoscaler sets their requests in place
 ([Autoscaling Plan](../../docs/plans/autoscaling-workloads-grow-without-a-manual-resize.md));

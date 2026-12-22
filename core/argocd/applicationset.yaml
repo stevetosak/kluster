@@ -55,6 +55,7 @@ spec:
           - path: projects/doma/*/manifests/overlays/dev
           - path: projects/tosak-net/*/manifests/overlays/dev
           - path: projects/mail/*/manifests/overlays/dev
+          - path: projects/skiwatch/*/manifests/overlays/dev
 
   # 🔴 An Application this generator owns carries NO resources finalizer while
   # this is true, so deleting the ApplicationSet leaves every Deployment

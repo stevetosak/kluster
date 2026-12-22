@@ -42,6 +42,20 @@ patches:
       metadata:
         name: reloader-reloader-role-binding
         namespace: doma
+  - patch: |-
+      $patch: delete
+      apiVersion: rbac.authorization.k8s.io/v1
+      kind: Role
+      metadata:
+        name: reloader-reloader-role
+        namespace: skiwatch
+  - patch: |-
+      $patch: delete
+      apiVersion: rbac.authorization.k8s.io/v1
+      kind: RoleBinding
+      metadata:
+        name: reloader-reloader-role-binding
+        namespace: skiwatch
   # alarmi: a Client's namespace, never in a rehearsal (the clients
   # ApplicationSet is deleted there, core/rehearsal/argocd).
   - patch: |-
