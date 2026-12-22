@@ -42,7 +42,7 @@ func TestBuildReadsTheRepository(t *testing.T) {
 		secrets   []string
 		cuts      []string
 	}{
-		{false, []string{"argocd.tosak.net", "authos-api.tosak.net", "authos-demo.tosak.net", "authos.tosak.net", "doma.tosak.net", "grafana.tosak.net", "mail-admin.tosak.net", "mta-sts.tosak.net", "tosak.net", "www.tosak.net"}, nil, nil},
+		{false, []string{"argocd.tosak.net", "authos-api.tosak.net", "authos-demo.tosak.net", "authos.tosak.net", "doma.tosak.net", "grafana.tosak.net", "mail-admin.tosak.net", "mta-sts.tosak.net", "skiwatch.tosak.net", "tosak.net", "www.tosak.net"}, nil, nil},
 		// A rehearsal makes the Secrets of the rehearsed project mail and of
 		// pg-drill, but not the drill's two omitted ones (telegram, results),
 		// and its zone checks the core hosts only.

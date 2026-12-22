@@ -21,7 +21,7 @@ the list changes, this page changes in the same pull request.
 | authos | `authos` | duster | `authos-duster` | `duster` | `authos-demo.tosak.net/duster` |
 | doma | `doma` | web | `doma-web` | `doma` | `doma.tosak.net` |
 | tosak-net | `tosak-net` | site | `tosak-net-site` | `tosak-net-site` | `tosak.net`; `www.tosak.net` redirects to it |
-| skiwatch | `skiwatch` | web | `skiwatch-web` | `skiwatch` | `skiwatch.tosak.net`, not routed yet |
+| skiwatch | `skiwatch` | web | `skiwatch-web` | `skiwatch` | `skiwatch.tosak.net` |
 
 The ArgoCD Application name is generated as `<application>-<component>` from
 the overlay path; the Deployment keeps the name in its own manifest, so
@@ -38,9 +38,8 @@ tag; `curl` gave 200 on `tosak.net` and a 302 to it on `www.tosak.net`, and
 `probe_success` was 1 for both. The route `apex-to-docs`, which had sent both
 hosts to the docs since 2026-10-25, is gone.
 
-skiwatch was added on 2026-12-22 with 0 replicas, no route and no Probe target,
-because its image did not exist yet. The go-live steps are in
-[`projects/skiwatch/web/README.md`](../../projects/skiwatch/web/README.md).
+skiwatch was added on 2026-12-22, first with 0 replicas and no route, because
+its image did not exist yet.
 
 ## Client applications
 
