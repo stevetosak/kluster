@@ -14,6 +14,12 @@ The host carries no Cloudflare Access: the scheduled task posts its reports
 from outside with a token of its own. The page is open to anyone with the
 link, and the route adds `X-Robots-Tag` so that search engines do not list it.
 
+Port 9090 serves `/metrics` to Prometheus alone. It names every watch, and a
+watch is open to anyone who knows its address, so the port stays out of the
+Service and the route. `SkiwatchReportMissing`
+([`rules/skiwatch.yaml`](../../../core/monitoring/rules/skiwatch.yaml)) warns
+when a watch had no good report for 14 hours.
+
 ## Applied out of band
 
 ```bash

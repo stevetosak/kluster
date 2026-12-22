@@ -1,0 +1,44 @@
+# The reports of skiwatch (projects/skiwatch). A scheduled task outside the
+# cluster posts one for each watch every 12 hours.
+#
+#   SkiwatchReportMissing   a watch had no good report for 14 hours: one
+#                           missed run
+#   TargetDown              (the chart's) the scrape failed for 10 minutes;
+#                           /metrics answers an error while the database does
+#                           not answer
+#   PublicHostDown          (rules/probes.yaml) no pod at all, which leaves no
+#                           target for TargetDown
+#
+# No absent(): a watch whose trip is over has no series, and with no open
+# watch there is none at all. Both are normal.
+#
+# last_over_time holds an alert through a restart or a short database fault,
+# until TargetDown takes over; without it the chat would say solved with no
+# report. The alert of an ended trip ends 15 minutes late for it. max by drops
+# the pod's labels, so a new pod continues the same alert.
+#
+# Unit tests: rules/tests/skiwatch.test.yaml, run by check-rules.sh.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: skiwatch
+  namespace: monitoring
+spec:
+  groups:
+    - name: skiwatch
+      rules:
+        - alert: SkiwatchReportMissing
+          expr: |
+            time() - max by (namespace, watch) (
+              last_over_time(skiwatch_last_report_timestamp_seconds[15m])
+            ) > 14 * 3600
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "The skiwatch watch {{ $labels.watch }} had no good report for {{ $value | humanizeDuration }}."
+            description: >-
+              A report is due every 12 hours, so a run was missed or its report
+              was refused. Look at the last run of the scheduled task first,
+              then at the service: kubectl -n {{ $labels.namespace }} logs
+              deploy/skiwatch.

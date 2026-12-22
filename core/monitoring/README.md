@@ -49,7 +49,8 @@ server-side). It refuses a render that holds a helm hook or a random value.
   `MEM<0.5x`), with unit tests in `vpa_compare_test.py`.
 - **Monitors.** `monitors/` scrapes what the chart does not know: the
   PostgreSQL instances, cert-manager, ArgoCD (a PodMonitor, so core/argocd
-  needs no metrics Services) and Envoy Gateway (controller and proxies).
+  needs no metrics Services), Envoy Gateway (controller and proxies),
+  node-controller and skiwatch.
 - **Dashboards.** Only from git; the kustomization turns each JSON into a
   ConfigMap the sidecar loads. `dashboards/home.json` is our own: the first
   page after the login, with the state tiles, one row per Node, the machine

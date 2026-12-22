@@ -1,0 +1,18 @@
+# Scrapes skiwatch (projects/skiwatch): when the last good report of each open
+# watch arrived. A PodMonitor on the container port `metrics` (9090): the
+# Service and the public route do not know that port, because the page names
+# every watch and a watch is open to anyone who knows its address.
+# rules/skiwatch.yaml turns it into one warning.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: skiwatch
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames: [skiwatch]
+  selector:
+    matchLabels:
+      app: skiwatch
+  podMetricsEndpoints:
+    - port: metrics

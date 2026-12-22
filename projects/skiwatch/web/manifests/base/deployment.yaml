@@ -56,6 +56,10 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+            # Prometheus only (core/monitoring/monitors/skiwatch.yaml). It names
+            # every watch, so it stays out of the Service and the route.
+            - name: metrics
+              containerPort: 9090
           envFrom:
             - secretRef:
                 name: credentials

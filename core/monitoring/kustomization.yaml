@@ -35,6 +35,9 @@ resources:
   - rules/node-controller.yaml
   # The daily copy of the clients' media buckets (core/media-backup).
   - rules/media-backup.yaml
+  # The reports of skiwatch (projects/skiwatch).
+  - monitors/skiwatch.yaml
+  - rules/skiwatch.yaml
 
 # The dashboards, one ConfigMap each: home.json is our own, the others are the
 # pinned upstream ones (dashboards/fetch.sh).
