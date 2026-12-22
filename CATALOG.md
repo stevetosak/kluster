@@ -6,7 +6,7 @@ _Generated from `history.jsonl` on this branch by `deployments/render-catalog.mj
 
 | App | Version | Commit | Env | Deployed (UTC) |
 | --- | --- | --- | --- | --- |
-| skiwatch-web | v0.0.0+28d0e96 | [28d0e96](https://github.com/stevetosak/skiwatch/commit/28d0e96073e5ce977a5a9d892e04aa2f573fe153) | dev | 2026-12-22T20:19:54Z |
+| skiwatch-web | v0.0.0+7177444 | [7177444](https://github.com/stevetosak/skiwatch/commit/7177444ac5d8c260f0cd23178c1438060da76c2c) | dev | 2026-12-22T20:47:54Z |
 | tosak-net-site | site-v0.0.0+4e91c72 | [4e91c72](https://github.com/stevetosak/tosak-net/commit/4e91c729f9eea6b5f67b39827f9909ea0082cc21) | dev | 2026-12-22T20:05:11Z |
 | core-media-backup | unknown | - | dev | 2026-12-12T16:56:06Z |
 | core-nodes | unknown | - | dev | 2026-11-19T19:47:14Z |
@@ -33,6 +33,7 @@ _Generated from `history.jsonl` on this branch by `deployments/render-catalog.mj
 
 | App | Version | Commit | Env | Deployed (UTC) |
 | --- | --- | --- | --- | --- |
+| skiwatch-web | v0.0.0+7177444 | [7177444](https://github.com/stevetosak/skiwatch/commit/7177444ac5d8c260f0cd23178c1438060da76c2c) | dev | 2026-12-22T20:47:54Z |
 | skiwatch-web | v0.0.0+28d0e96 | [28d0e96](https://github.com/stevetosak/skiwatch/commit/28d0e96073e5ce977a5a9d892e04aa2f573fe153) | dev | 2026-12-22T20:19:54Z |
 | tosak-net-site | site-v0.0.0+4e91c72 | [4e91c72](https://github.com/stevetosak/tosak-net/commit/4e91c729f9eea6b5f67b39827f9909ea0082cc21) | dev | 2026-12-22T20:05:11Z |
 | core-media-backup | unknown | - | dev | 2026-12-12T16:56:06Z |
@@ -52,6 +53,5 @@ _Generated from `history.jsonl` on this branch by `deployments/render-catalog.mj
 | core-pg-drill | unknown | - | dev | 2026-10-24T14:12:44Z |
 | core-redis | unknown | - | dev | 2026-10-24T14:12:41Z |
 | core-reloader | unknown | - | dev | 2026-10-24T14:12:40Z |
-| authos-duster | duster-v0.0.0+a8d580f | [a8d580f](https://github.com/stevetosak/authos/commit/a8d580fc30e315004afa15ad19fcdb26715d3784) | dev | 2026-10-23T11:15:47Z |
 
 </details>
