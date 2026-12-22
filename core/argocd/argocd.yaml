@@ -453,7 +453,7 @@ data:
   context: |
     argocdUrl: https://argocd.tosak.net
   service.webhook.gh-infra: |
-    url: https://api.github.com/repos/stevetosak/hetzner-cloud-infra/dispatches
+    url: https://api.github.com/repos/stevetosak/kluster/dispatches
     headers:
       - name: Authorization
         value: token $github-token

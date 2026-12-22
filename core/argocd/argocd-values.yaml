@@ -183,7 +183,7 @@ notifications:
   # one source of truth now.
   #
   # What this does: emit a GitHub `repository_dispatch` (`event_type:
-  # deploy-live`) to stevetosak/hetzner-cloud-infra when an Application goes
+  # deploy-live`) to stevetosak/kluster when an Application goes
   # Synced and Healthy on an image set it has not reported before.
   # `.github/workflows/deploy-catalog.yml` consumes it.
 
@@ -198,7 +198,7 @@ notifications:
 
   notifiers:
     service.webhook.gh-infra: |
-      url: https://api.github.com/repos/stevetosak/hetzner-cloud-infra/dispatches
+      url: https://api.github.com/repos/stevetosak/kluster/dispatches
       headers:
         - name: Authorization
           value: token $github-token

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { BOT, APPLICATIONSET, judge, syncedProjects, isSyncedOverlay } from './deploy-scope.mjs'
 
 const OPERATOR = 'stevetosak'
-const REPO = 'stevetosak/hetzner-cloud-infra'
+const REPO = 'stevetosak/kluster'
 const DOMA = 'projects/doma/web/manifests/overlays/dev/kustomization.yaml'
 const projects = new Set(['authos', 'doma'])
 const operators = new Set([OPERATOR])
@@ -82,7 +82,7 @@ test('another bot fails', () => {
 })
 
 test('a pull request from a fork fails', () => {
-  const p = pr({ head: { ref: 'feat/x', repo: { full_name: 'stranger/hetzner-cloud-infra' } } })
+  const p = pr({ head: { ref: 'feat/x', repo: { full_name: 'stranger/kluster' } } })
   assert.match(run({ p }).join(), /fork/)
 })
 

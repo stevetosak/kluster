@@ -1,5 +1,5 @@
 ---
-title: "Context — hetzner-cloud-infra"
+title: "Context — kluster"
 description: "The terms used for the cluster and its automation, each with its one meaning."
 type: glossary
 topics: [kubernetes]

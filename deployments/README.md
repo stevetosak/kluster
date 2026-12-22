@@ -40,7 +40,7 @@ Fill its row in `apps.json`:
 
 ## Required infra-repo Actions secrets
 
-Set under Settings -> Secrets and variables -> Actions on `stevetosak/hetzner-cloud-infra`:
+Set under Settings -> Secrets and variables -> Actions on `stevetosak/kluster`:
 
 - `DEPLOY_STATUS_APP_KEY` — the private key of the GitHub App `tosak-deploy-status`
   (Deployments: write, installed on `stevetosak/doma` and `stevetosak/authos`). The

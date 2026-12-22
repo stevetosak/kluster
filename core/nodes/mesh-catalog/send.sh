@@ -12,7 +12,7 @@ set -euo pipefail
 
 : "${STORE_NAMESPACE:=kube-system}"
 : "${STORE_NAME:=mesh-peers}"
-: "${REPOSITORY:=stevetosak/hetzner-cloud-infra}"
+: "${REPOSITORY:=stevetosak/kluster}"
 : "${CATALOG_URL:=https://raw.githubusercontent.com/$REPOSITORY/mesh-catalog/peers.json}"
 : "${TOKEN_FILE:=/run/secrets/github/github-token}"
 : "${WORK:=/tmp}"

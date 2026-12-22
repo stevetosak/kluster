@@ -11,7 +11,7 @@ description: >-
 #     group: tag-bump-doma-web
 #     cancel-in-progress: false
 #   steps:
-#     - uses: stevetosak/hetzner-cloud-infra/.github/actions/tag-bump@master
+#     - uses: stevetosak/kluster/.github/actions/tag-bump@master
 #       with:
 #         private-key: ${{ secrets.TAG_BUMP_APP_KEY }}
 #         overlay-dir: projects/doma/web/manifests/overlays/dev
@@ -40,7 +40,7 @@ inputs:
     default: Iv23liNlAONPbKagrZJF
   infra-repo:
     description: owner/name of the infra repo
-    default: stevetosak/hetzner-cloud-infra
+    default: stevetosak/kluster
   base:
     description: The branch ArgoCD syncs
     default: master
