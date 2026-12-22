@@ -9,7 +9,7 @@ resources:
 
 images:
 - name: stevetosak/tosak-net-site
-  newTag: alpha-7282838cf24e30e19d5a297971dbfc1bb56b0d6d
+  newTag: alpha-4e91c729f9eea6b5f67b39827f9909ea0082cc21
 
 replicas:
 - count: 1
