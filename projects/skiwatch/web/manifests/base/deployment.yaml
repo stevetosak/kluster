@@ -1,0 +1,84 @@
+# skiwatch: one Go service that renders its own pages and takes the reports of
+# the scheduled task (stevetosak/skiwatch, Dockerfile).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: skiwatch
+  labels:
+    app: skiwatch
+  annotations:
+    # Reloader restarts this Deployment when a Secret it reads changes (core/reloader).
+    secret.reloader.stakater.com/auto: "true"
+spec:
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: skiwatch
+  # The old pod stops before the new one migrates, so no old code meets a new
+  # schema.
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: skiwatch
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      # `serve` does not migrate; a failed migration keeps the pod from starting.
+      initContainers:
+        - name: migrate
+          image: stevetosak/skiwatch
+          imagePullPolicy: IfNotPresent
+          args: ["migrate"]
+          envFrom:
+            - secretRef:
+                name: credentials
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ['ALL']
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+      # The image's default command is `serve`. On SIGTERM it finishes open
+      # requests for up to 15 s, inside the default grace period of 30 s.
+      containers:
+        - name: skiwatch
+          image: stevetosak/skiwatch
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: credentials
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ['ALL']
+          livenessProbe:
+            httpGet:
+              path: /health/live      # process only
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health           # 503 while the database does not answer
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          # A first guess; the VPA sets the request in place from here. No
+          # memory limit, so a peak above the request is not killed.
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi

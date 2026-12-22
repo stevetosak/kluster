@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: skiwatch-db
+  namespace: pg-cluster
+spec:
+  name: skiwatch
+  owner: tosak
+  cluster:
+    name: tosak-pg-cluster
