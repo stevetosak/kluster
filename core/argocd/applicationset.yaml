@@ -48,7 +48,7 @@ spec:
 
   generators:
     - git:
-        repoURL: https://github.com/stevetosak/hetzner-cloud-infra.git
+        repoURL: https://github.com/stevetosak/kluster.git
         revision: HEAD
         directories:
           - path: projects/authos/*/manifests/overlays/dev
@@ -77,7 +77,7 @@ spec:
         server: https://kubernetes.default.svc
         namespace: '{{index .path.segments 1}}'
       source:
-        repoURL: https://github.com/stevetosak/hetzner-cloud-infra.git
+        repoURL: https://github.com/stevetosak/kluster.git
         targetRevision: HEAD
         # The overlay's own kustomization.yaml already sets `namespace:`, so the
         # `kustomize.namespace` override the old Applications carried was doing

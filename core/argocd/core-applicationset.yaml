@@ -85,7 +85,7 @@ spec:
         server: https://kubernetes.default.svc
         namespace: '{{.namespace}}'
       source:
-        repoURL: https://github.com/stevetosak/hetzner-cloud-infra.git
+        repoURL: https://github.com/stevetosak/kluster.git
         targetRevision: HEAD
         path: '{{.path}}'
       # The same Reloader rule as the projects ApplicationSet. Here selfHeal is

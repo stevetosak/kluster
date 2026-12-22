@@ -23,7 +23,7 @@ replicas:
   name: doma
 `
 const SHA = 'abcdef0123456789abcdef0123456789abcdef01'
-const repo = { owner: 'stevetosak', repo: 'hetzner-cloud-infra' }
+const repo = { owner: 'stevetosak', repo: 'kluster' }
 const source = { repository: 'stevetosak/doma', sha: SHA }
 const b64 = (s) => Buffer.from(s, 'utf8').toString('base64')
 const quiet = { info() {} }

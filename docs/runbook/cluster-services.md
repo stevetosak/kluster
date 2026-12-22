@@ -1534,7 +1534,7 @@ and not one per evaluation.
 🔴 **But the send itself failed, and it will not be retried.**
 
 ```
-POST https://api.github.com/repos/stevetosak/hetzner-cloud-infra/dispatches
+POST https://api.github.com/repos/stevetosak/kluster/dispatches
 403 {"message":"Resource not accessible by personal access token"}
 ```
 

@@ -78,7 +78,7 @@ test('a new machine is sent as the whole store, with the token from the file', (
   const r = run({ configmap: store({ ts1a: ENTRY }) })
   assert.equal(r.status, 0, r.stderr)
   assert.deepEqual(r.posted, { event_type: 'mesh-peers', client_payload: { peers: { ts1a: ENTRY } } })
-  assert.equal(r.url.trim(), 'https://api.github.com/repos/stevetosak/hetzner-cloud-infra/dispatches')
+  assert.equal(r.url.trim(), 'https://api.github.com/repos/stevetosak/kluster/dispatches')
   assert.match(r.headers, /^Authorization: Bearer tok123$/m)
 })
 

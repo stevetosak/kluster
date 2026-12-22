@@ -59,7 +59,7 @@ as they always did.
             sync.status          == Synced
           oncePer: app.status.summary.images     ← fires once per running image set
                      │
-                     │  POST https://api.github.com/repos/stevetosak/hetzner-cloud-infra/dispatches
+                     │  POST https://api.github.com/repos/stevetosak/kluster/dispatches
                      │       Authorization: token <argocd-notifications-secret.github-token>
                      ▼
         repository_dispatch  { event_type: "deploy-live",
@@ -111,7 +111,7 @@ keyed by a hash of `{image set : trigger : recipient}`.
 > changes when that one app's image changes.
 
 **Webhook service `gh-infra`** — a named `POST` target:
-`https://api.github.com/repos/stevetosak/hetzner-cloud-infra/dispatches`, header
+`https://api.github.com/repos/stevetosak/kluster/dispatches`, header
 `Authorization: token $github-token` (substituted from the secret).
 
 **Template `app-deployed`** — renders the `POST /dispatches` body:
